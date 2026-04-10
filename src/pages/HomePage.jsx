@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 
 export function HomePage() {
   const [products, setProducts] = useState([]);
+  const [cartItems, setCartItems] = useState([]);
 
   useEffect(() => {
     // fetch("http://localhost:3000/api/products")
@@ -15,11 +16,16 @@ export function HomePage() {
     axios.get("http://localhost:3000/api/products")
       .then((response) => setProducts(response.data))
       .catch((error) => console.error("Error fetching products:", error));
+    
+    
+    axios.get("http://localhost:3000/api/cart-items")
+      .then((response) => setCartItems(response.data))
+      .catch((error) => console.error("Error fetching cart items:", error));
   }, []);
 
   return (
     <>
-      <Header />
+      <Header cart={cartItems} />
       <div className="home-page">
         <div className="products-grid">
           {products.map((product) => (
