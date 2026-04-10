@@ -13,7 +13,7 @@ function App() {
 
   useEffect(() => {
     axios
-      .get("/api/cart-items")
+      .get("/api/cart-items?expand=product")
       .then((response) => setCartItems(response.data))
       .catch((error) => console.error("Error fetching cart items:", error));
   }, []);
