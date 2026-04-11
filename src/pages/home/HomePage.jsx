@@ -14,10 +14,19 @@ export function HomePage({ cart }) {
     //   .then((response) => response.json())
     //   .then((data) => setProducts(data));
 
-    axios
-      .get("/api/products")
-      .then((response) => setProducts(response.data))
-      .catch((error) => console.error("Error fetching products:", error));
+    // axios
+    //   .get("/api/products")
+    //   .then((response) => setProducts(response.data))
+    //   .catch((error) => console.error("Error fetching products:", error));
+    async function fetchProducts() {
+      try {
+        const response = await axios.get("/api/products");
+        setProducts(response.data);
+      } catch (error) {
+        console.error("Error fetching products:", error);
+      }
+    }
+    fetchProducts();
   }, []);
 
   return (

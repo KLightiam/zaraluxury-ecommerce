@@ -12,19 +12,34 @@ export function CheckoutPage({ cart }) {
   const [paymentSummary, setPaymentSummary] = useState(null);
 
   useEffect(() => {
-    axios
-      .get("/api/delivery-options?expand=estimatedDeliveryTime")
-      .then((response) => setDeliveryOptions(response.data))
-      .catch((error) =>
-        console.error("Error fetching delivery options:", error),
-      );
+    // axios
+    //   .get("/api/delivery-options?expand=estimatedDeliveryTime")
+    //   .then((response) => setDeliveryOptions(response.data))
+    //   .catch((error) =>
+    //     console.error("Error fetching delivery options:", error),
+    //   );
 
-    axios
-      .get("/api/payment-summary")
-      .then((response) => setPaymentSummary(response.data))
-      .catch((error) =>
-        console.error("Error fetching payment summary:", error),
-      );
+    // axios
+    //   .get("/api/payment-summary")
+    //   .then((response) => setPaymentSummary(response.data))
+    //   .catch((error) =>
+    //     console.error("Error fetching payment summary:", error),
+    //   );
+    async function fetchCheckoutData() {
+      try {
+        const [deliveryOptionsResponse, paymentSummaryResponse] =
+          await Promise.all([
+            axios.get("/api/delivery-options?expand=estimatedDeliveryTime"),
+            axios.get("/api/payment-summary"),
+          ]);
+
+        setDeliveryOptions(deliveryOptionsResponse.data);
+        setPaymentSummary(paymentSummaryResponse.data);
+      } catch (error) {
+        console.error("Error fetching checkout data:", error);
+      }
+    }
+    fetchCheckoutData();
   }, []);
 
   return (
