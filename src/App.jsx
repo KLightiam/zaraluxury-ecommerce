@@ -11,13 +11,7 @@ import { useState } from "react";
 function App() {
   const [cartItems, setCartItems] = useState([]);
 
-  useEffect(() => {
-    // axios
-    //   .get("/api/cart-items?expand=product")
-    //   .then((response) => setCartItems(response.data))
-    //   .catch((error) => console.error("Error fetching cart items:", error));
-    
-    async function fetchCartItems() {
+    async function loadCart() {
       try {
         const response = await axios.get("/api/cart-items?expand=product");
         setCartItems(response.data);
@@ -25,12 +19,20 @@ function App() {
         console.error("Error fetching cart items:", error);
       }
     }
-    fetchCartItems();
+
+  useEffect(() => {
+    // axios
+    //   .get("/api/cart-items?expand=product")
+    //   .then((response) => setCartItems(response.data))
+    //   .catch((error) => console.error("Error fetching cart items:", error));
+
+ 
+    loadCart();
   }, []);
 
   return (
     <Routes>
-      <Route index element={<HomePage cart={cartItems} />} />
+      <Route index element={<HomePage cart={cartItems} loadCart={loadCart} />} />
       <Route path="/checkout" element={<CheckoutPage cart={cartItems} />} />
       <Route path="/orders" element={<OrdersPage cart={cartItems} />} />
       <Route path="/tracking" element={<TrackingPage />} />
