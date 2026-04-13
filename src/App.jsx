@@ -11,7 +11,7 @@ import { useState } from "react";
 function App() {
   const [cartItems, setCartItems] = useState([]);
 
-     function loadCart() {
+     async function loadCart() {
       try {
         const response = await axios.get("/api/cart-items?expand=product");
         setCartItems(response.data);
