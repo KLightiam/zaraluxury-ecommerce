@@ -26,10 +26,21 @@
   width: 200px;
 }
 
-.checkout-header .logo {
+.checkout-header .checkout-header-left-section .logo {
   height: 26px;
   margin-top: 0px;
+  font-size: 1.5rem;
+  color: rgb(8, 79, 45);
+  text-decoration: none;
 }
+
+/* .checkout-header .logo {
+  height: 26px;
+  margin-top: 0px;
+  font-size: 1.5rem;
+  color: rgb(8, 79, 45);
+  text-decoration: none;
+} */
 
 .checkout-header .mobile-logo {
   display: none;
@@ -44,9 +55,9 @@
     width: auto;
   }
 
-  .checkout-header .logo {
+  /* .checkout-header .logo {
     display: none;
-  }
+  } */
 
   .checkout-header .mobile-logo {
     display: inline-block;

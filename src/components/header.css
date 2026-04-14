@@ -41,6 +41,9 @@
 .header .logo {
   height: 26px;
   margin-top: 1px;
+  font-size: 1.5rem;
+  color: white;
+
 }
 
 .header .mobile-logo {
