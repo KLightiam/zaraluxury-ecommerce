@@ -1,81 +1,120 @@
 .tracking-page {
-  max-width: 850px;
-  margin-top: 90px;
-  margin-bottom: 100px;
-  padding-left: 30px;
-  padding-right: 30px;
-
-  /* margin-left: auto;
-     margin-right auto;
-     Is a trick for centering an element horizontally
-     without needing a container. */
-  margin-left: auto;
-  margin-right: auto;
+  max-width: 760px;
+  padding-block: clamp(24px, 4vw, 40px) 80px;
 }
 
-.tracking-page .back-to-orders-link {
+.back-link {
   display: inline-block;
-  margin-bottom: 30px;
+  margin-bottom: 16px;
 }
 
-.tracking-page .delivery-date {
-  font-size: 25px;
-  font-weight: 700;
-  margin-bottom: 10px;
+.tracking-page .page-title {
+  margin-bottom: 28px;
 }
 
-.tracking-page .product-info {
-  margin-bottom: 3px;
+.tracking-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: clamp(20px, 4vw, 32px);
 }
 
-.tracking-page .product-image {
-  max-width: 150px;
-  max-height: 150px;
-  margin-top: 25px;
-  margin-bottom: 50px;
+.tracking-head {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
 }
 
-.tracking-page .progress-labels-container {
-  display: flex;
-  justify-content: space-between;
-  font-size: 20px;
-  font-weight: 500;
-  margin-bottom: 15px;
-}
-
-.tracking-page .current-status {
-  color: rgb(25, 135, 84);
-}
-
-@media (max-width: 575px) {
-  .tracking-page .progress-labels-container {
-    font-size: 16px;
+@media (max-width: 480px) {
+  .tracking-head {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 16px;
   }
 }
 
-@media (max-width: 450px) {
-  .tracking-page .progress-labels-container {
-    flex-direction: column;
-    margin-bottom: 5px;
-  }
-
-  .tracking-page .progress-label {
-    margin-bottom: 3px;
-  }
+.tracking-tile {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--tile);
+  display: grid;
+  place-items: center;
 }
 
-.tracking-page .progress-bar-container {
-  height: 25px;
+.tracking-tile img {
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
 
-  border: 1px solid rgb(200, 200, 200);
-  border-radius: 50px;
+.tracking-info {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tracking-status {
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--emerald);
+}
+
+.tracking-name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.tracking-meta {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.tracking-progress {
+  margin-top: 36px;
+}
+
+.progress-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.progress-steps li:nth-child(2) {
+  text-align: center;
+}
+
+.progress-steps li:last-child {
+  text-align: right;
+}
+
+.progress-steps .done {
+  color: var(--ink);
+}
+
+.progress-steps .current {
+  color: var(--emerald);
+  font-weight: 700;
+}
+
+.progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--tile);
+  border: 1px solid var(--line);
   overflow: hidden;
 }
 
-.tracking-page .progress-bar {
+.progress-fill {
   height: 100%;
-  background-color: rgb(25, 135, 84);
-  border-radius: 50px;
-  width: 50%;
+  border-radius: 999px;
+  background: var(--emerald);
+  transition: width 0.6s ease;
 }

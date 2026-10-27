@@ -1,211 +1,243 @@
 .checkout-page {
-  max-width: 1100px;
-  padding-left: 30px;
-  padding-right: 30px;
-
-  margin-top: 140px;
-  margin-bottom: 100px;
-
-  /* margin-left: auto;
-     margin-right auto;
-     Is a trick for centering an element horizontally
-     without needing a container. */
-  margin-left: auto;
-  margin-right: auto;
+  padding-block: clamp(28px, 5vw, 48px) 80px;
 }
 
-.checkout-page .page-title {
-  font-weight: 700;
-  font-size: 22px;
-  margin-bottom: 18px;
+.checkout-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 28px;
 }
 
-.checkout-page .checkout-grid {
+.checkout-grid {
   display: grid;
-  /* Here, 1fr means the first column will take
-     up the remaining space in the grid. */
-  grid-template-columns: 1fr 350px;
-  column-gap: 12px;
-
-  /* Use align-items: start; to prevent the elements
-     in the grid from stretching vertically. */
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 32px;
   align-items: start;
 }
 
-@media (max-width: 1000px) {
-  .checkout-page .main {
-    max-width: 500px;
-  }
-
-  .checkout-page .checkout-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 980px) {
+  .checkout-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-.checkout-page .cart-item-container,
-.checkout-page .payment-summary {
-  border: 1px solid rgb(222, 222, 222);
-  border-radius: 4px;
-  padding: 18px;
-}
-
-.checkout-page .cart-item-container {
-  margin-bottom: 12px;
-}
-
-.checkout-page .payment-summary {
-  padding-bottom: 5px;
-}
-
-@media (max-width: 1000px) {
-  .checkout-page .payment-summary {
-    /* grid-row: 1 means this element will be placed into row
-      1 in the grid. (Normally, the row that an element is
-      placed in is determined by the order of the elements in
-      the HTML. grid-row overrides this default ordering). */
-    grid-row: 1;
-    margin-bottom: 12px;
-  }
-}
-
-.checkout-page .delivery-date {
-  color: rgb(25, 135, 84);
-  font-weight: 700;
-  font-size: 19px;
-  margin-top: 5px;
-  margin-bottom: 22px;
-}
-
-.checkout-page .cart-item-details-grid {
+.order-summary {
   display: grid;
-  /* 100px 1fr 1fr; means the 2nd and 3rd column will
-    take up half the remaining space in the grid
-    (they will divide up the remaining space evenly). */
-  grid-template-columns: 100px 1fr 1fr;
-  column-gap: 25px;
+  gap: 16px;
 }
 
-@media (max-width: 1000px) {
-  .checkout-page .cart-item-details-grid {
-    grid-template-columns: 100px 1fr;
-    row-gap: 30px;
-  }
+.cart-item {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  transition: opacity 0.15s;
 }
 
-.checkout-page .product-image {
-  max-width: 100%;
-  max-height: 120px;
-
-  /* margin-left: auto;
-     margin-right auto;
-     Is a trick for centering an element horizontally
-     without needing a container. */
-  margin-left: auto;
-  margin-right: auto;
+.cart-item[aria-busy="true"] {
+  opacity: 0.6;
 }
 
-.checkout-page .product-name {
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-
-.checkout-page .product-price {
-
-  font-weight: 700;
-  margin-bottom: 5px;
-}
-
-.checkout-page .product-quantity .link-primary {
-  margin-left: 3px;
-}
-
-@media (max-width: 1000px) {
-  .checkout-page .delivery-options {
-    /* grid-column: 1 means this element will be placed
-       in column 1 in the grid. (Normally, the column that
-       an element is placed in is determined by the order
-       of the elements in the HTML. grid-column overrides
-       this default ordering).
-
-       / span 2 means this element will take up 2 columns
-       in the grid (Normally, each element takes up 1
-       column in the grid). */
-    grid-column: 1 / span 2;
-  }
-}
-
-.checkout-page .delivery-options-title {
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-
-.checkout-page .delivery-option {
-  display: grid;
-  grid-template-columns: 24px 1fr;
-  margin-bottom: 12px;
-  cursor: pointer;
-}
-
-.checkout-page .delivery-option-input {
-  margin: 3px 5px 0px 0px;
-  cursor: pointer;
-}
-
-.checkout-page .delivery-option-date {
-
-  font-weight: 500;
-  margin-bottom: 3px;
-}
-
-.checkout-page .delivery-option-price {
-  color: rgb(120, 120, 120);
+.delivery-date {
   font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 16px;
 }
 
-.checkout-page .payment-summary-title {
-  font-weight: 700;
-  font-size: 18px;
-  margin-bottom: 12px;
+.delivery-date strong {
+  color: var(--emerald);
+  font-weight: 600;
 }
 
-.checkout-page .payment-summary-row {
+.cart-item-grid {
   display: grid;
-  /* 1fr auto; means the width of the 2nd column will be
-     determined by the elements inside the column (auto).
-     The 1st column will take up the remaining space. */
-  grid-template-columns: 1fr auto;
-
-  font-size: 15px;
-  margin-bottom: 9px;
+  grid-template-columns: 104px minmax(0, 1fr) minmax(0, 220px);
+  gap: 20px;
 }
 
-.checkout-page .payment-summary-money {
-  text-align: right;
+@media (max-width: 720px) {
+  .cart-item-grid {
+    grid-template-columns: 84px minmax(0, 1fr);
+  }
+
+  .delivery-options {
+    grid-column: 1 / -1;
+  }
 }
 
-.checkout-page .subtotal-row .payment-summary-money {
-  border-top: 1px solid rgb(222, 222, 222);
+.cart-item-tile {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--tile);
+  display: grid;
+  place-items: center;
 }
 
-.checkout-page .subtotal-row div {
-  padding-top: 9px;
-}
-
-.checkout-page .total-row {
-  color: rgb(25, 135, 84);
-  font-weight: 700;
-  font-size: 18px;
-
-  border-top: 1px solid rgb(222, 222, 222);
-  padding-top: 18px;
-}
-
-.checkout-page .place-order-button {
+.cart-item-tile img {
   width: 100%;
-  padding-top: 12px;
-  padding-bottom: 12px;
-  border-radius: 5px;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
 
-  margin-top: 20px;
-  margin-bottom: 19px;
+.cart-item-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cart-item-name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cart-item-price {
+  font-weight: 600;
+}
+
+.cart-item-qty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.cart-item-qty select {
+  min-height: 36px;
+}
+
+.delivery-options {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.delivery-options legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.delivery-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.delivery-option:hover {
+  border-color: #b9c0bb;
+}
+
+.delivery-option:has(input:checked) {
+  border-color: var(--emerald);
+  background: var(--emerald-tint);
+}
+
+.delivery-option input {
+  accent-color: var(--emerald);
+  margin: 0;
+}
+
+.delivery-option-text {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 1;
+  font-size: 14px;
+}
+
+.delivery-option-date {
+  font-weight: 500;
+}
+
+.delivery-option-price {
+  color: var(--muted);
+}
+
+.payment-summary {
+  position: sticky;
+  top: 24px;
+  border-radius: 10px;
+  background: var(--tile);
+  padding: 24px;
+}
+
+.payment-summary-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.payment-rows {
+  margin: 0 0 20px;
+  display: grid;
+  gap: 10px;
+}
+
+.payment-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.payment-row dt {
+  color: var(--muted);
+}
+
+.payment-row dd {
+  margin: 0;
+}
+
+.payment-row.subtotal {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.payment-row.total {
+  padding-top: 14px;
+  border-top: 1px solid #cfd5d0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.payment-row.total dt {
+  color: var(--ink);
+}
+
+.place-order-button {
+  width: 100%;
+  min-height: 48px;
+  font-size: 15px;
+}
+
+.payment-loading {
+  display: grid;
+  gap: 12px;
+}
+
+.inline-error {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: #fbeceb;
+  color: var(--danger);
+  font-size: 14px;
 }

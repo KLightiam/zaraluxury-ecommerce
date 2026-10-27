@@ -1,61 +1,76 @@
-import { formatMoney } from "../../utils/money";
 import axios from "axios";
+import { useState } from "react";
 import { useNavigate } from "react-router";
+import { formatMoney } from "../../utils/money";
 
-export function PaymentSummary({ paymentSummary, loadCart }) {
+export function PaymentSummary({ paymentSummary, loadCart, disabled }) {
   const navigate = useNavigate();
+  const [placing, setPlacing] = useState(false);
+  const [error, setError] = useState(false);
 
   const createOrder = async () => {
-    await axios.post("/api/orders");
-    await loadCart();
-    navigate("/orders");
+    setPlacing(true);
+    setError(false);
+    try {
+      await axios.post("/api/orders");
+      await loadCart();
+      navigate("/orders");
+    } catch (e) {
+      console.error("Error placing order:", e);
+      setError(true);
+      setPlacing(false);
+    }
   };
 
+  const rows = paymentSummary && [
+    [`Items (${paymentSummary.totalItems})`, paymentSummary.productCostCents],
+    ["Shipping", paymentSummary.shippingCostCents],
+    ["Subtotal before tax", paymentSummary.totalCostBeforeTaxCents, "subtotal"],
+    ["Estimated tax (10%)", paymentSummary.taxCents],
+  ];
+
   return (
-    <div className="payment-summary">
-      <div className="payment-summary-title">Payment Summary</div>
-      {paymentSummary && (
+    <aside className="payment-summary" aria-labelledby="payment-summary-title">
+      <h2 id="payment-summary-title" className="payment-summary-title">
+        Order summary
+      </h2>
+
+      {paymentSummary ? (
         <>
-          <div className="payment-summary-row">
-            <div>Items ({paymentSummary.totalItems}):</div>
-            <div className="payment-summary-money">
-              {formatMoney(paymentSummary.productCostCents)}
+          <dl className="payment-rows tabular">
+            {rows.map(([label, cents, kind]) => (
+              <div key={label} className={`payment-row ${kind ?? ""}`}>
+                <dt>{label}</dt>
+                <dd>{formatMoney(cents)}</dd>
+              </div>
+            ))}
+            <div className="payment-row total">
+              <dt>Total</dt>
+              <dd>{formatMoney(paymentSummary.totalCostCents)}</dd>
             </div>
-          </div>
+          </dl>
 
-          <div className="payment-summary-row">
-            <div>Shipping &amp; handling:</div>
-            <div className="payment-summary-money">
-              {formatMoney(paymentSummary.shippingCostCents)}
-            </div>
-          </div>
-
-          <div className="payment-summary-row subtotal-row">
-            <div>Total before tax:</div>
-            <div className="payment-summary-money">
-              {formatMoney(paymentSummary.totalCostBeforeTaxCents)}
-            </div>
-          </div>
-
-          <div className="payment-summary-row">
-            <div>Estimated tax (10%):</div>
-            <div className="payment-summary-money">
-              {formatMoney(paymentSummary.taxCents)}
-            </div>
-          </div>
-
-          <div className="payment-summary-row total-row">
-            <div>Order total:</div>
-            <div className="payment-summary-money">
-              {formatMoney(paymentSummary.totalCostCents)}
-            </div>
-          </div>
-
-          <button className="place-order-button button-primary" onClick={createOrder}>
-            Place your order
+          <button
+            type="button"
+            className="button-primary place-order-button"
+            onClick={createOrder}
+            disabled={disabled || placing}
+          >
+            {placing ? "Placing order…" : "Place order"}
           </button>
+          {error && (
+            <p className="inline-error" role="alert">
+              Your order didn’t go through. Nothing was charged. Try again in a moment.
+            </p>
+          )}
         </>
+      ) : (
+        <div className="payment-loading" aria-busy="true">
+          <div className="skeleton" style={{ height: 14 }} />
+          <div className="skeleton" style={{ height: 14 }} />
+          <div className="skeleton" style={{ height: 14, width: "60%" }} />
+        </div>
       )}
-    </div>
+    </aside>
   );
 }

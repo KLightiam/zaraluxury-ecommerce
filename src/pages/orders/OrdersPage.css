@@ -1,220 +1,139 @@
 .orders-page {
-  max-width: 850px;
-  margin-top: 90px;
-  margin-bottom: 100px;
-  padding-left: 20px;
-  padding-right: 20px;
+  max-width: 980px;
+  padding-block: clamp(28px, 5vw, 48px) 80px;
+}
 
-  /* margin-left: auto;
-     margin-right auto;
-     Is a trick for centering an element horizontally
-     without needing a container. */
+.orders-list {
+  display: grid;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.order {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.order-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin: 0;
+  padding: 16px 20px;
+  background: var(--tile);
+  border-bottom: 1px solid var(--line);
+}
+
+.order-meta dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.order-meta dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.order-id {
   margin-left: auto;
-  margin-right: auto;
+  text-align: right;
 }
 
-.orders-page .page-title {
-  font-weight: 700;
-  font-size: 26px;
-  margin-bottom: 25px;
+@media (max-width: 560px) {
+  .order-id {
+    margin-left: 0;
+    text-align: left;
+  }
 }
 
-.orders-page .orders-grid {
+.order-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.order-item {
   display: grid;
-  grid-template-columns: 1fr;
-  row-gap: 50px;
-}
-
-.orders-page .order-header {
-  background-color: rgb(255, 255, 255);
-  border: 1px solid rgb(222, 222, 222);
-
-  display: flex;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  gap: 20px;
   align-items: center;
-  justify-content: space-between;
-
-  padding: 20px 25px;
-  border-top-left-radius: 5px;
-  border-top-right-radius: 5px;
+  padding: 20px;
 }
 
-.orders-page .order-header-left-section {
-  display: flex;
-  flex-shrink: 0;
+.order-item + .order-item {
+  border-top: 1px solid var(--line);
 }
 
-.orders-page .order-header-label {
-  font-weight: 700;
-}
-
-.orders-page .order-date,
-.orders-page .order-total {
-  margin-right: 45px;
-}
-
-.orders-page .order-header-right-section {
-  flex-shrink: 1;
-}
-
-@media (max-width: 575px) {
-  .orders-page .order-header {
-    flex-direction: column;
+@media (max-width: 680px) {
+  .order-item {
+    grid-template-columns: 76px minmax(0, 1fr);
     align-items: start;
-    line-height: 23px;
-    padding: 15px;
   }
 
-  .orders-page .order-header-left-section {
-    flex-direction: column;
-  }
-
-  .orders-page .order-header-label {
-    margin-right: 5px;
-  }
-
-  .orders-page .order-date,
-  .orders-page .order-total {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    margin-right: 0;
-  }
-
-  .orders-page .order-header-right-section {
-    display: grid;
-    grid-template-columns: auto 1fr;
+  .order-item-actions {
+    grid-column: 1 / -1;
   }
 }
 
-.orders-page .order-details-grid {
-  padding: 40px 25px;
-  border: 1px solid rgb(222, 222, 222);
-  border-top: none;
-  border-bottom-left-radius: 5px;
-  border-bottom-right-radius: 5px;
-
+.order-item-tile {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--tile);
   display: grid;
-  grid-template-columns: 110px 1fr 220px;
-  column-gap: 35px;
-  row-gap: 60px;
-  align-items: center;
+  place-items: center;
 }
 
-@media (max-width: 800px) {
-  .orders-page .order-details-grid {
-    grid-template-columns: 110px 1fr;
-    row-gap: 0;
-    padding-bottom: 8px;
-  }
-}
-
-@media (max-width: 450px) {
-  .orders-page .order-details-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.orders-page .product-image-container {
-  text-align: center;
-}
-
-.orders-page .product-image-container img {
-  max-width: 110px;
-  max-height: 110px;
-}
-
-.orders-page .product-name {
-  font-weight: 700;
-  margin-bottom: 5px;
-}
-
-.orders-page .product-delivery-date {
-  margin-bottom: 3px;
-}
-
-.orders-page .product-quantity {
-  margin-bottom: 8px;
-}
-
-.orders-page .buy-again-button {
-  font-size: 14px;
-  width: 140px;
-  height: 36px;
-  border-radius: 5px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.orders-page .buy-again-icon {
-  width: 20px;
-  margin-right: 10px;
-}
-
-.orders-page .product-actions {
-  align-self: start;
-}
-
-.orders-page .track-package-button {
+.order-item-tile img {
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+
+.order-item-details {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.order-item-name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.order-item-eta {
   font-size: 14px;
-  padding: 8px;
+  color: var(--emerald);
+  font-weight: 500;
 }
 
-@media (max-width: 800px) {
-  .orders-page .buy-again-button {
-    margin-bottom: 10px;
-  }
+.order-item-eta.is-delivered {
+  color: var(--muted);
+}
 
-  .orders-page .product-actions {
-    /* grid-column: 2 means this element will be placed
-       in column 2 in the grid. (Normally, the column that
-       an element is placed in is determined by the order
-       of the elements in the HTML. grid-column overrides
-       this default ordering). */
-    grid-column: 2;
-    margin-bottom: 30px;
-  }
+.order-item-meta {
+  font-size: 14px;
+  color: var(--muted);
+}
 
-  .orders-page .track-package-button {
-    width: 140px;
+.order-item-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 681px) {
+  .order-item-actions {
+    grid-template-columns: 1fr;
+    width: 170px;
   }
 }
 
-@media (max-width: 450px) {
-  .orders-page .product-image-container {
-    text-align: center;
-    margin-bottom: 25px;
-  }
-
-  .orders-page .product-image-container img {
-    max-width: 150px;
-    max-height: 150px;
-  }
-
-  .orders-page .product-name {
-    margin-bottom: 10px;
-  }
-
-  .orders-page .product-quantity {
-    margin-bottom: 15px;
-  }
-
-  .orders-page .buy-again-button {
-    width: 100%;
-    margin-bottom: 15px;
-  }
-
-  .orders-page .product-actions {
-    /* grid-column: auto; undos grid-column: 2; from above.
-      This element will now be placed in its normal column
-      in the grid. */
-    grid-column: auto;
-    margin-bottom: 70px;
-  }
-
-  .orders-page .track-package-button {
-    width: 100%;
-    padding: 12px;
-  }
+.order-item-actions .is-added {
+  border-color: var(--emerald);
+  color: var(--emerald);
 }

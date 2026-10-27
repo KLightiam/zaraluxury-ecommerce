@@ -1,72 +1,106 @@
 import axios from "axios";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { formatMoney } from "../../utils/money";
+import "./HomePage.css";
+
+export function Stars({ stars, count }) {
+  return (
+    <div className="product-rating">
+      <span
+        className="stars"
+        style={{ "--pct": `${(stars / 5) * 100}%` }}
+        role="img"
+        aria-label={`Rated ${stars} out of 5`}
+        data-testid="product-rating-stars"
+      />
+      <span className="product-rating-count tabular" aria-label={`${count} reviews`}>
+        {count}
+      </span>
+    </div>
+  );
+}
 
 export function Product({ product, loadCart }) {
   const [quantity, setQuantity] = useState(1);
+  const [status, setStatus] = useState("idle"); // idle | adding | added | error
+  const timer = useRef(null);
 
-  const addToCart = () => {
-    axios
-      .post("/api/cart-items", {
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const addToCart = async () => {
+    setStatus("adding");
+    try {
+      await axios.post("/api/cart-items", {
         productId: product.id,
         quantity: quantity,
-      })
-      .then(() => {
-        loadCart();
       });
+      await loadCart();
+      setStatus("added");
+    } catch (error) {
+      console.error("Error adding to bag:", error);
+      setStatus("error");
+    }
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setStatus("idle"), 2200);
   };
 
-  const selectQuantity = (e) => setQuantity(parseInt(e.target.value))
+  const label = {
+    idle: "Add to bag",
+    adding: "Adding…",
+    added: "Added to bag",
+    error: "Couldn’t add. Try again",
+  }[status];
 
   return (
-    <div className="product-container" data-testid="product-container">
-      <div className="product-image-container">
-        <img className="product-image" src={product.image} data-testid="product-image" />
-      </div>
-
-      <div className="product-name limit-text-to-2-lines">{product.name}</div>
-
-      <div className="product-rating-container">
+    <article className="product-card" data-testid="product-container">
+      <div className="product-tile">
         <img
-          className="product-rating-stars"
-          src={`images/ratings/rating-${product.rating.stars * 10}.png`}
-          data-testid="product-rating-stars"
+          className="product-image"
+          src={product.image}
+          alt={product.name}
+          loading="lazy"
+          data-testid="product-image"
         />
-        <div className="product-rating-count link-primary">
-          {product.rating.count}
-        </div>
       </div>
 
-      <div className="product-price">{formatMoney(product.priceCents)}</div>
+      <h2 className="product-name">{product.name}</h2>
+      <Stars stars={product.rating.stars} count={product.rating.count} />
+      <p className="product-price tabular">{formatMoney(product.priceCents)}</p>
 
-      <div className="product-quantity-container">
+      <div className="product-actions">
+        <label className="sr-only" htmlFor={`qty-${product.id}`}>
+          Quantity
+        </label>
         <select
+          id={`qty-${product.id}`}
+          className="qty-select"
           value={quantity}
-          onChange={selectQuantity}
+          onChange={(e) => setQuantity(parseInt(e.target.value))}
         >
-          <option value="1">1</option>
-          <option value="2">2</option>
-          <option value="3">3</option>
-          <option value="4">4</option>
-          <option value="5">5</option>
-          <option value="6">6</option>
-          <option value="7">7</option>
-          <option value="8">8</option>
-          <option value="9">9</option>
-          <option value="10">10</option>
+          {Array.from({ length: 10 }, (_, i) => (
+            <option key={i + 1} value={i + 1}>
+              {i + 1}
+            </option>
+          ))}
         </select>
+        <button
+          type="button"
+          className={`button-primary add-button ${status === "added" ? "is-added" : ""}`}
+          onClick={addToCart}
+          disabled={status === "adding"}
+          data-testid="add-to-cart-button"
+        >
+          {status === "added" && (
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          )}
+          {label}
+        </button>
+        <span className="sr-only" aria-live="polite">
+          {status === "added" ? `${product.name} added to bag` : ""}
+        </span>
       </div>
-
-      <div className="product-spacer"></div>
-
-      <div className="added-to-cart">
-        <img src="images/icons/checkmark.png" />
-        Added
-      </div>
-
-      <button className="add-to-cart-button button-primary" onClick={addToCart} data-testid="add-to-cart-button">
-        Add to Cart
-      </button>
-    </div>
+    </article>
   );
 }

@@ -1,105 +1,251 @@
+/* Zara Luxury: quiet white store, deep bottle-green accent (evolved from the original
+   brand green), Bodoni for the wordmark and page titles, Instrument Sans for the rest. */
+:root {
+  --paper: #ffffff;
+  --tile: #f2f3f0;
+  --ink: #17201c;
+  --muted: #5e6862;
+  --line: #e3e6e2;
+  --emerald: #1e4d3a;
+  --emerald-strong: #153a2b;
+  --emerald-tint: #e8f0ec;
+  --danger: #a4271f;
+  --star: #c08a1e;
+
+  --serif: "Bodoni Moda Variable", "Didot", "Bodoni 72", Georgia, serif;
+  --sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius: 6px;
+  --shell: 1240px;
+  --gutter: clamp(16px, 4vw, 40px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  font-family: Roboto, Arial;
-  color: rgb(33, 33, 33);
-  /* The <body> element has a default margin of 8px
-     on all sides. This removes the default margins. */
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+p,
+h1,
+h2,
+h3 {
   margin: 0;
 }
 
-/* Remove the default margins of <p> elements. */
-p {
-  margin: 0;
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
 }
 
 button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 2px;
+}
+
+.shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.page-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Buttons */
+.button-primary,
+.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.button-primary {
+  background: var(--emerald);
+  color: #fff;
+  border: 1px solid var(--emerald);
+}
+
+.button-primary:hover {
+  background: var(--emerald-strong);
+  border-color: var(--emerald-strong);
+}
+
+.button-primary:disabled {
+  background: #9aa6a0;
+  border-color: #9aa6a0;
+  cursor: not-allowed;
+}
+
+.button-secondary {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.button-secondary:hover {
+  border-color: var(--ink);
+}
+
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+
+.link-button:hover {
+  text-decoration-color: currentColor;
+}
+
+.link-button.danger {
+  color: var(--danger);
+}
+
+select {
+  appearance: none;
+  min-height: 42px;
+  padding: 0 34px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2317201c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
   font-size: 14px;
   cursor: pointer;
 }
 
-select {
-  cursor: pointer;
+select:hover {
+  border-color: #b9c0bb;
 }
 
-input, select, button {
-  font-family: Roboto, Arial;
+/* Rating stars: one gold bar clipped to the score */
+.stars {
+  --pct: 0%;
+  display: inline-block;
+  position: relative;
+  font-size: 13px;
+  letter-spacing: 1px;
+  line-height: 1;
+  color: #d5d9d5;
 }
 
-.button-primary {
-  color: rgb(255, 255, 255);
-  background-color: rgb(25, 135, 84);
-  border: 1px solid transparent;
-  border-radius: 5px;
-  cursor: pointer;
-  box-shadow: 0 2px 5px rgba(220, 220, 220, 0.5);
+.stars::before {
+  content: "★★★★★";
 }
 
-.button-primary:hover {
-  background-color: rgba(25, 135, 84, 0.75);
-  border: 1px solid transparent;
-}
-
-.button-primary:active {
-  background: rgba(25, 135, 84, 0.5);
-  border-color: transparent;
-  box-shadow: none;
-}
-
-.button-secondary {
-  color: rgb(33, 33, 33);
-  background: white;
-  border: 1px solid rgb(200, 200, 200);
-  border-radius: 5px;
-  cursor: pointer;
-  box-shadow: 0 2px 5px rgba(220, 220, 220, 0.2);
-}
-
-.button-secondary:hover {
-  background-color: rgb(250, 250, 250);
-}
-
-.button-secondary:active {
-  background-color: rgb(240, 240, 240);
-  box-shadow: none;
-}
-
-/* These styles will limit text to 2 lines. Anything
-   beyond 2 lines will be replaced with "..."
-   You can find this code by using an A.I. tool or by
-   searching in Google.
-   https://css-tricks.com/almanac/properties/l/line-clamp/ */
-.limit-text-to-2-lines {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+.stars::after {
+  content: "★★★★★";
+  position: absolute;
+  inset: 0;
+  width: var(--pct);
   overflow: hidden;
+  color: var(--star);
 }
 
-.link-primary {
-  color: rgb(25, 135, 84);
-  cursor: pointer;
+/* Empty and error states */
+.state {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 72px 16px;
+  color: var(--muted);
 }
 
-.link-primary:hover {
-  opacity: 0.75;
+.state h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.75rem;
+  color: var(--ink);
 }
 
-.link-primary:active {
-  opacity: 0.5;
+.skeleton {
+  background: linear-gradient(90deg, var(--tile) 0%, #e9ebe7 50%, var(--tile) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: var(--radius);
 }
 
-/* Styles for dropdown selectors. */
-select {
-  color: rgb(33, 33, 33);
-  background-color: rgb(255, 255, 255);
-  border: 1px solid rgb(200, 200, 200);
-  border-radius: 5px;
-  padding: 3px 5px;
-  font-size: 15px;
-  cursor: pointer;
-  box-shadow: 0 1px 3px rgba(200, 200, 200, 0.2);
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
 }
 
-select:focus,
-input:focus {
-  outline: 2px solid rgb(25, 135, 84);
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
 }

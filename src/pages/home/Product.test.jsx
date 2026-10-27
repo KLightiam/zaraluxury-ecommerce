@@ -40,9 +40,10 @@ describe("Product component", () => {
     );
 
     expect(screen.getByTestId("product-rating-stars")).toHaveAttribute(
-      "src",
-      "images/ratings/rating-45.png",
+      "aria-label",
+      "Rated 4.5 out of 5",
     );
+    expect(screen.getByTestId("product-rating-stars")).toHaveStyle({ "--pct": "90%" });
 
     expect(screen.getByText("87")).toBeInTheDocument();
   });

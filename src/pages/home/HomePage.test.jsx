@@ -56,4 +56,37 @@ describe("HomePage component", () => {
     expect(productContainers).toHaveLength(2);
     within(productContainers[0]).getByTestId("product-image");
   });
+
+  it("filters products by the search in the URL", async () => {
+    render(
+      <MemoryRouter initialEntries={["/?search=basketball"]}>
+        <HomePage cart={[]} loadCart={loadCartMock} />
+      </MemoryRouter>
+    );
+    const productContainers = await screen.findAllByTestId("product-container");
+    expect(productContainers).toHaveLength(1);
+    expect(screen.getByText("Intermediate Size Basketball")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Results for “basketball”");
+  });
+
+  it("filters products by department", async () => {
+    render(
+      <MemoryRouter initialEntries={["/?dept=apparel"]}>
+        <HomePage cart={[]} loadCart={loadCartMock} />
+      </MemoryRouter>
+    );
+    const productContainers = await screen.findAllByTestId("product-container");
+    expect(productContainers).toHaveLength(1);
+    expect(screen.getByText("Black and Gray Athletic Cotton Socks - 6 Pairs")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Clothing" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("shows an empty state when nothing matches", async () => {
+    render(
+      <MemoryRouter initialEntries={["/?search=telescope"]}>
+        <HomePage cart={[]} loadCart={loadCartMock} />
+      </MemoryRouter>
+    );
+    expect(await screen.findByText("Nothing matches yet")).toBeInTheDocument();
+  });
 });

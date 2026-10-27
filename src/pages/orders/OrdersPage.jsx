@@ -1,139 +1,127 @@
-import { Header } from "../../components/Header";
-import "./OrdersPage.css";
 import axios from "axios";
-import { Fragment, useEffect, useState } from "react";
-import { formatMoney } from "../../utils/money";
 import dayjs from "dayjs";
+import { useEffect, useState } from "react";
+import { Link } from "react-router";
+import { Header } from "../../components/Header";
+import { formatMoney } from "../../utils/money";
+import "./OrdersPage.css";
 
-export function OrdersPage({ cart }) {
-  const [orders, setOrders] = useState([]);
+function BuyAgain({ productId, loadCart }) {
+  const [added, setAdded] = useState(false);
+  const buy = async () => {
+    try {
+      await axios.post("/api/cart-items", { productId, quantity: 1 });
+      await loadCart?.();
+      setAdded(true);
+      setTimeout(() => setAdded(false), 2200);
+    } catch (error) {
+      console.error("Error adding to bag:", error);
+    }
+  };
+  return (
+    <button type="button" className={`button-secondary ${added ? "is-added" : ""}`} onClick={buy}>
+      {added ? "Added to bag" : "Buy again"}
+    </button>
+  );
+}
+
+export function OrdersPage({ cart, loadCart }) {
+  const [orders, setOrders] = useState(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    // axios
-    //   .get("/api/orders?expand=products")
-    //   .then((response) => setOrders(response.data))
-    //   .catch((error) => console.error("Error fetching orders:", error));
-    async function fetchOrders() {
-      try {
-        const response = await axios.get("/api/orders?expand=products");
-        setOrders(response.data);
-      } catch (error) {
+    let ignore = false;
+    axios
+      .get("/api/orders?expand=products")
+      .then((response) => !ignore && setOrders(response.data))
+      .catch((error) => {
         console.error("Error fetching orders:", error);
-      }
-    }
-    fetchOrders();
+        if (!ignore) setFailed(true);
+      });
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   return (
-    <div>
-      <title>Orders</title>
+    <>
+      <title>Your orders | Zara Luxury</title>
       <Header cart={cart} />
-      <div className="header">
-        <div className="left-section">
-          <a href="/" className="header-link">
-            {/* <img className="logo" src="images/logo-white.png" />
-                      <img className="mobile-logo" src="images/mobile-logo-white.png" /> */}
-            <p className="logo">Zara Luxury</p>
-          </a>
-        </div>
+      <main className="orders-page shell">
+        <h1 className="page-title">Your orders</h1>
 
-        <div className="middle-section">
-          <input className="search-bar" type="text" placeholder="Search" />
-
-          <button className="search-button">
-            <img className="search-icon" src="images/icons/search-icon.png" />
-          </button>
-        </div>
-
-        <div className="right-section">
-          <a className="orders-link header-link" href="/orders">
-            <span className="orders-text">Orders</span>
-          </a>
-
-          <a className="cart-link header-link" href="/checkout">
-            <img className="cart-icon" src="images/icons/cart-icon.png" />
-            <div className="cart-quantity">3</div>
-            <div className="cart-text">Cart</div>
-          </a>
-        </div>
-      </div>
-
-      <div className="orders-page">
-        <div className="page-title">Your Orders</div>
-
-        <div className="orders-grid">
-          {orders.map((order) => {
-            return (
-              <div key={order.id} className="order-container">
-                <div className="order-header">
-                  <div className="order-header-left-section">
-                    <div className="order-date">
-                      <div className="order-header-label">Order Placed:</div>
-                      <div>{dayjs(order.orderTimeMs).format("MMMM D")}</div>
-                    </div>
-                    <div className="order-total">
-                      <div className="order-header-label">Total:</div>
-                      <div>{formatMoney(order.totalCostCents)}</div>
-                    </div>
+        {failed ? (
+          <div className="state">
+            <h2>Your orders couldn’t load</h2>
+            <p>Check that the store server is running, then reload the page.</p>
+          </div>
+        ) : !orders ? (
+          <div className="orders-list" aria-busy="true">
+            <div className="skeleton" style={{ height: 180 }} />
+            <div className="skeleton" style={{ height: 180 }} />
+          </div>
+        ) : orders.length === 0 ? (
+          <div className="state">
+            <h2>No orders yet</h2>
+            <p>When you place an order, you can follow its delivery here.</p>
+            <Link to="/" className="button-primary">
+              Start shopping
+            </Link>
+          </div>
+        ) : (
+          <div className="orders-list">
+            {orders.map((order) => (
+              <article key={order.id} className="order" aria-label={`Order placed ${dayjs(order.orderTimeMs).format("MMMM D, YYYY")}`}>
+                <dl className="order-meta">
+                  <div>
+                    <dt>Placed</dt>
+                    <dd>{dayjs(order.orderTimeMs).format("MMMM D, YYYY")}</dd>
                   </div>
-
-                  <div className="order-header-right-section">
-                    <div className="order-header-label">Order ID:</div>
-                    <div>{order.id}</div>
+                  <div>
+                    <dt>Total</dt>
+                    <dd className="tabular">{formatMoney(order.totalCostCents)}</dd>
                   </div>
-                </div>
+                  <div className="order-id">
+                    <dt>Order number</dt>
+                    <dd className="tabular" title={order.id}>
+                      {order.id.slice(0, 8).toUpperCase()}
+                    </dd>
+                  </div>
+                </dl>
 
-                <div className="order-details-grid">
-                  {order.products.map((orderProduct) => {
+                <ul className="order-items">
+                  {order.products.map((item) => {
+                    const delivered = item.estimatedDeliveryTimeMs <= Date.now();
                     return (
-                      <Fragment key={orderProduct.product.id}>
-                        <div className="product-image-container">
-                          <img src={orderProduct.product.image} />
+                      <li key={item.product.id} className="order-item">
+                        <div className="order-item-tile">
+                          <img src={item.product.image} alt="" />
                         </div>
-
-                        <div className="product-details">
-                          <div className="product-name">
-                            {orderProduct.product.name}
-                          </div>
-                          <div className="product-delivery-date">
-                            Arriving on:{" "}
-                            {dayjs(orderProduct.estimatedDeliveryTimeMs).format(
-                              "MMMM D",
-                            )}
-                          </div>
-                          <div className="product-price">
-                            {formatMoney(orderProduct.product.priceCents)}
-                          </div>
-                          <div className="product-quantity">
-                            Quantity: {orderProduct.quantity}
-                          </div>
-                          <button className="buy-again-button button-primary">
-                            <img
-                              className="buy-again-icon"
-                              src="images/icons/buy-again.png"
-                            />
-                            <span className="buy-again-message">
-                              Add to Cart
-                            </span>
-                          </button>
+                        <div className="order-item-details">
+                          <h2 className="order-item-name">{item.product.name}</h2>
+                          <p className={`order-item-eta ${delivered ? "is-delivered" : ""}`}>
+                            {delivered ? "Delivered " : "Arriving "}
+                            {dayjs(item.estimatedDeliveryTimeMs).format("dddd, MMMM D")}
+                          </p>
+                          <p className="order-item-meta tabular">
+                            {formatMoney(item.product.priceCents)} · Qty {item.quantity}
+                          </p>
                         </div>
-
-                        <div className="product-actions">
-                          <a href="/tracking">
-                            <button className="track-package-button button-secondary">
-                              Track package
-                            </button>
-                          </a>
+                        <div className="order-item-actions">
+                          <Link to={`/tracking/${order.id}/${item.product.id}`} className="button-primary">
+                            Track package
+                          </Link>
+                          <BuyAgain productId={item.product.id} loadCart={loadCart} />
                         </div>
-                      </Fragment>
+                      </li>
                     );
                   })}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </div>
+                </ul>
+              </article>
+            ))}
+          </div>
+        )}
+      </main>
+    </>
   );
 }

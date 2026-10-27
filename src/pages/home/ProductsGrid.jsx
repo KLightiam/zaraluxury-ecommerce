@@ -1,5 +1,3 @@
-import "./HomePage.css";
-
 import { Product } from "./Products";
 
 export function ProductsGrid({ products, loadCart }) {
